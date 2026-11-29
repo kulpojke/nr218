@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NR 218 — Sketching a GIS workflow</title>
+<!--
+  Source for workflow_sketch_template.pdf. To rebuild the PDF:
+  google-chrome --headless --no-pdf-header-footer \
+    --print-to-pdf=workflow_sketch_template.pdf workflow_sketch_template.html
+-->
+<style>
+  @page { size: letter; margin: 0.5in; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Liberation Sans", "Nimbus Sans", Arial, sans-serif; color: #1d1d1f;
+         font-size: 11.5pt; line-height: 1.4; }
+  .page { width: 7.5in; height: 9.98in; position: relative; overflow: hidden; }
+  .page + .page { break-before: page; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline;
+           border-bottom: 2px solid #1d1d1f; padding-bottom: 6px; margin-bottom: 14px; }
+  header h1 { font-size: 20pt; margin: 0; }
+  header span { font-size: 10pt; color: #555; }
+  .lede { font-size: 12pt; margin: 0 0 22px; }
+
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #333;
+       border-bottom: 1px solid #bbb; padding-bottom: 3px; margin: 0 0 12px; }
+
+  .cols { display: flex; gap: 30px; }
+  .left { flex: 1.05; }
+  .right { flex: 1; }
+
+  .sym { display: flex; align-items: center; gap: 14px; margin-bottom: 11px; }
+  .sym svg { flex: none; }
+  .sym b { display: block; font-size: 12pt; }
+  .sym p { margin: 1px 0 0; font-size: 10.5pt; color: #333; }
+
+  ol { margin: 0; padding-left: 20px; }
+  ol li { margin-bottom: 6px; font-size: 10.5pt; line-height: 1.35; }
+  .rules { margin-top: 18px; }
+
+  /* Worksheet */
+  .fields { display: flex; gap: 22px; margin-bottom: 12px; }
+  .field { display: flex; align-items: flex-end; gap: 6px; font-weight: bold; font-size: 10.5pt; }
+  .field .line { border-bottom: 1px solid #333; height: 18px; }
+  .q { font-weight: bold; font-size: 10.5pt; margin-bottom: 12px; }
+  .q .line { border-bottom: 1px solid #333; height: 24px; }
+  .canvas { position: relative; border: 1.2px solid #333; border-radius: 3px; height: 7.55in; }
+  .canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .key { display: flex; justify-content: center; gap: 30px; align-items: center; margin-top: 10px; font-size: 10pt; }
+  .key div { display: flex; align-items: center; gap: 7px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d1d1f"/>
+    </marker>
+  </defs>
+</svg>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <header><h1>Sketching a GIS workflow</h1><span>NR 218 · Introduction to GIS</span></header>
+  <p class="lede">Before you click anything, sketch what you plan to do. What data do you start with, what do you do to it,
+    and what do you end up with? Three symbols are all you need.</p>
+
+  <div class="cols">
+    <div class="left">
+      <h2>Symbols</h2>
+      <div class="sym">
+        <svg width="110" height="50"><ellipse cx="55" cy="25" rx="50" ry="20" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><text x="55" y="29" font-size="12" text-anchor="middle">streams</text></svg>
+        <div><b>Data</b><p>An oval. Write its name, what kind of data it is (points, lines, polygons, raster, table) and its CRS.</p></div>
+      </div>
+      <div class="sym">
+        <svg width="110" height="50"><rect x="8" y="8" width="94" height="34" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><text x="55" y="30" font-size="12" text-anchor="middle">Buffer</text></svg>
+        <div><b>Step</b><p>A box with a verb: Buffer, Clip, Join, Select. Write any setting that matters below it.</p></div>
+      </div>
+      <div class="sym">
+        <svg width="110" height="50"><ellipse cx="55" cy="25" rx="51" ry="21" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/><ellipse cx="55" cy="25" rx="45" ry="15.5" fill="none" stroke="#1d1d1f" stroke-width="1.3"/><text x="55" y="29" font-size="12" text-anchor="middle">answer</text></svg>
+        <div><b>Result</b><p>A double oval for the data that answers your question.</p></div>
+      </div>
+      <div class="sym">
+        <svg width="110" height="50"><line x1="55" y1="6" x2="55" y2="44" stroke="#1d1d1f" stroke-width="1.6" marker-end="url(#ah)"/></svg>
+        <div><b>Arrow</b><p>Shows where data goes next. Draw down the page.</p></div>
+      </div>
+
+      <div class="rules">
+        <h2>Rules</h2>
+        <ol>
+          <li><b>Data and steps alternate.</b> Never draw an arrow from one step to another or from one dataset to another. Name the data in between.</li>
+          <li><b>One step per box.</b> "Clean the data" is not a step. If you can't name it with one verb, break it up.</li>
+          <li><b>Top to bottom.</b> Start at the top, end at the bottom, no arrows pointing back up.</li>
+          <li><b>Number the steps</b> (1), (2), (3) in the order you do them.</li>
+          <li><b>Label every dataset</b> with its name, what kind of data it is, and its CRS.</li>
+          <li><b>Write the settings that matter,</b> exactly: distances with units, cutoffs, field names.</li>
+          <li><b>End with a result</b> (double oval) that answers your question.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="right">
+      <h2>Example</h2>
+      <p style="margin:0 0 8px; font-size:10.5pt;"><i>Which buildings are within 100 m of a stream?</i></p>
+      <svg width="100%" viewBox="0 0 312 410" font-family="Liberation Sans, Arial, sans-serif">
+        <!-- streams -->
+        <ellipse cx="105" cy="38" rx="70" ry="27" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="105" y="36" font-size="13" text-anchor="middle" font-weight="bold">streams</text>
+        <text x="105" y="52" font-size="11" text-anchor="middle">lines · EPSG:3310</text>
+        <line x1="105" y1="65" x2="105" y2="96" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#ah)"/>
+
+        <!-- Buffer -->
+        <rect x="45" y="98" width="120" height="44" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="105" y="117" font-size="13" text-anchor="middle" font-weight="bold">(1) Buffer</text>
+        <text x="105" y="133" font-size="11" text-anchor="middle">100 m</text>
+        <line x1="105" y1="142" x2="105" y2="173" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#ah)"/>
+
+        <!-- buffer result -->
+        <ellipse cx="105" cy="202" rx="76" ry="27" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="105" y="200" font-size="13" text-anchor="middle" font-weight="bold">stream zone</text>
+        <text x="105" y="216" font-size="11" text-anchor="middle">polygons · EPSG:3310</text>
+        <line x1="105" y1="229" x2="105" y2="260" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#ah)"/>
+
+        <!-- buildings -->
+        <ellipse cx="248" cy="202" rx="61" ry="27" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="248" y="200" font-size="13" text-anchor="middle" font-weight="bold">buildings</text>
+        <text x="248" y="216" font-size="9.8" text-anchor="middle">polygons · EPSG:3310</text>
+        <path d="M248,229 L248,284 L194,284" fill="none" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#ah)"/>
+
+        <!-- Select -->
+        <rect x="18" y="262" width="174" height="44" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <text x="105" y="281" font-size="13" text-anchor="middle" font-weight="bold">(2) Select by location</text>
+        <text x="105" y="297" font-size="11" text-anchor="middle">buildings that intersect</text>
+        <line x1="105" y1="306" x2="105" y2="339" stroke="#1d1d1f" stroke-width="1.5" marker-end="url(#ah)"/>
+
+        <!-- result -->
+        <ellipse cx="105" cy="372" rx="92" ry="31" fill="#fff" stroke="#1d1d1f" stroke-width="1.6"/>
+        <ellipse cx="105" cy="372" rx="85" ry="24.5" fill="none" stroke="#1d1d1f" stroke-width="1.3"/>
+        <text x="105" y="369" font-size="13" text-anchor="middle" font-weight="bold">buildings near streams</text>
+        <text x="105" y="385" font-size="11" text-anchor="middle">polygons · EPSG:3310</text>
+      </svg>
+      <p style="margin:4px 0 0; font-size:10pt; color:#444;">EPSG:3310 is California Albers. It measures in meters, which is what makes "100 m" mean something.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page">
+  <header><h1>Workflow sketch</h1><span>NR 218 · Introduction to GIS</span></header>
+  <div class="fields">
+    <div class="field" style="flex:2">Name <span class="line" style="flex:1"></span></div>
+    <div class="field" style="flex:1">Date <span class="line" style="flex:1"></span></div>
+  </div>
+  <div class="q">My question:<div class="line"></div></div>
+
+  <div class="canvas">
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="0.9" fill="#b8b8b8"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#dots)"/>
+    </svg>
+  </div>
+
+  <div class="key">
+    <div><svg width="40" height="22"><ellipse cx="20" cy="11" rx="18" ry="9" fill="#fff" stroke="#1d1d1f" stroke-width="1.3"/></svg>Data</div>
+    <div><svg width="40" height="22"><rect x="3" y="3" width="34" height="16" fill="#fff" stroke="#1d1d1f" stroke-width="1.3"/></svg>Step</div>
+    <div><svg width="40" height="22"><ellipse cx="20" cy="11" rx="18.5" ry="9.5" fill="#fff" stroke="#1d1d1f" stroke-width="1.3"/><ellipse cx="20" cy="11" rx="14.5" ry="5.8" fill="none" stroke="#1d1d1f" stroke-width="1.1"/></svg>Result</div>
+    <div><svg width="40" height="22"><line x1="4" y1="11" x2="36" y2="11" stroke="#1d1d1f" stroke-width="1.3" marker-end="url(#ah)"/></svg>Arrow</div>
+  </div>
+</section>
+</body>
+</html>
