@@ -1,0 +1,368 @@
+# Basic Cartographic Principles
+
+[NOT DONE YET]{style="color:#ff5555; font-size:2em; font-weight:bold;"}
+
+## Every Map Needs a Few Things {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+**Almost always**
+
++ A **title** that says what, where, and when
++ A **legend** for anything that isn't obvious
++ A **scale bar**
++ **Data sources** / credits
++ **Your name** and the **date**
+:::
+
+::: {.column width="50%"}
+**Usually**
+
++ A **north arrow**, if north isn't up, or your audience might not know
++ **Projection / CRS** information
++ A **locator map** (inset) if the area is unfamiliar
+:::
+:::
+
+::: {.fragment style="font-size:0.9em; margin-top:1em"}
+Each of these should be there because the reader **needs** it, not because the software has a button for it.
+:::
+
+## Use a Scale Bar {style="font-size:0.6em"}
+
+::: {.columns}
+::: {.column width="45%"}
++ A scale bar stays correct when the map is resized, zoomed, or printed at a different size
+  + A representative fraction (1:24,000) does **not**
++ Use **round numbers**: 0, 1, 2, 5 km, not 0, 1.37, 2.74 km
++ Label the **units**
++ Keep it **small** and out of the way
++ Pick units your audience understands
+:::
+
+::: {.column width="55%"}
+![](img/scale-bar.png){fig-alt="USGS topographic map scale bars in miles, feet, and kilometers with the representative fraction 1:24,000." style="background-color:white;"}
+:::
+:::
+
+::: notes
+Ask: on a web map, why is a representative fraction almost meaningless?
+:::
+
+## Don't Make the Title Huge {style="font-size:0.6em"}
+
+::: {.columns}
+::: {.column width="50%"}
+<div style="background:#f4f4f4; color:#222; padding:10px; height:330px; border:1px solid #999;">
+<div style="font-size:2.6em; font-weight:bold; line-height:1.05; text-align:center;">MAP OF LAND COVER!!!</div>
+<div style="background:#b8cfa8; height:150px; margin-top:10px;"></div>
+</div>
+<p style="text-align:center;">❌ The title fights the map for attention</p>
+:::
+
+::: {.column width="50%"}
+<div style="background:#f4f4f4; color:#222; padding:10px; height:330px; border:1px solid #999;">
+<div style="font-size:1.1em; font-weight:bold;">Land Cover, San Luis Obispo County, 2021</div>
+<div style="background:#b8cfa8; height:255px; margin-top:8px;"></div>
+</div>
+<p style="text-align:center;">✅ The map gets the space</p>
+:::
+:::
+
++ The **data** is the most important thing on the map, not the title
++ Don't write "Map of..."; we can tell it's a map
++ Say **what**, **where**, and **when**
+
+## Visual Hierarchy {.smaller}
+
+The most important things should be the most visually prominent.
+
+::: {.incremental}
+1. **The data**: the thing you're trying to show
+2. **Title**
+3. **Legend**
+4. **Base layers / context**: roads, boundaries, hillshade (subdued, often gray)
+5. **Scale bar, north arrow, credits**: small and quiet
+:::
+
+::: {.fragment}
+If someone squints at your map, what should they see first?
+:::
+
+## Legends {.smaller}
+
++ Don't title it "Legend"; it's obviously a legend
+  + Use the space to say what's being shown, with units: "Population density (people / km²)"
++ Use **human labels**, not field names
+  + `LC_CODE_2` ❌ "Oak Woodland" ✅
++ **Round** class breaks: "0 – 50", not "0.0013 – 49.8721"
++ Only include layers the reader needs to decode
+  + Nobody needs a legend entry for the basemap
+
+## Text and Fonts {.smaller}
+
++ Use **one or two** fonts
++ Everything must be **readable** at the final size (projected, printed, on a phone)
++ Use a halo or buffer to keep labels readable over busy backgrounds
++ Don't let labels overlap each other or important features
++ Check your spelling
+
+## Color {.smaller}
+
++ Don't accept the software's random default colors
++ Match the color scheme to the data (more on this shortly)
+  + **Categories** → different hues
+  + **Quantities** → light-to-dark
++ Avoid rainbow ramps for quantitative data
++ ~8% of men have some form of color blindness; avoid relying on red vs. green
++ [ColorBrewer](https://colorbrewer2.org) solves most of these problems for you
+
+## Layout {.smaller}
+
++ **Align** things: legend, scale bar, and text blocks should line up with each other and the map frame
++ Leave **white space** and margins; don't cram elements into every corner
++ **Balance** the page; don't pile everything on one side
++ Group related things together (e.g., scale bar + north arrow + credits)
++ Fill the frame with your area of interest, not empty ocean
+
+## Before You Export {.smaller}
+
+::: {.incremental}
++ Can someone who's never seen this area understand the map **without you there to explain it**?
++ Is the data the first thing you see?
++ Scale bar? Round numbers? Units?
++ Is the title descriptive and reasonably sized?
++ Does the legend use real words?
++ Sources, name, date?
++ Is everything spelled right?
+:::
+
+## Visual Variables {.smaller}
+
+::: {.columns}
+::: {.column width="70%"}
+![](img/cartography/bertin_france.png){fig-alt="Grid of twelve maps of France from Bertin's Semiology of Graphics, each showing the same data set with a different symbolization."}
+:::
+
+::: {.column width="30%"}
+The same data on France, symbolized a dozen different ways (Bertin 1967)
+:::
+:::
+
+::: {.attribution style="font-size:0.4em"}
+The following slides are adapted from Nick Lally's GEO 305 notes.
+:::
+
+## Semiotics {.smaller}
+
+The study of signs, and how they come to stand for things
+
+![](img/cartography/semiotic_triangle.png){fig-alt="Semiotic triangle: a phenomenon (the Colosseum, seen in an aerial photo) is the referent, a map symbol is the signifier, and the concept in the reader's head links them." style="background-color:white;"}
+
+::: {.attribution style="font-size:0.4em"}
+Brodeur (2014)
+:::
+
+## Two Uses of Visual Variables
+
+Visual variables and graphic primitives are used to:
+
+1. **Encode information**
+2. Act as **elements of graphic design** (e.g., visual hierarchy)
+
+## Points, Lines, and Polygons {.smaller}
+
+The basic building blocks of geographic information can each be styled with visual variables:
+
+![](img/cartography/vv_points_lines_areas.png){fig-alt="Chart showing size, shape, color hue, color value, color saturation, and orientation applied to points, lines, and areas."}
+
+## Types of Measurement {.smaller}
+
+Remember the levels of measurement? They decide which visual variables you should use.
+
+::: {style="font-size:0.85em"}
+| Level | Description | Example |
+|-------|-------------|---------|
+| **Nominal** | Categories without order | Crop type, land owner |
+| **Ordinal** | Ordered, but not quantified | Flood risk: low / medium / high |
+| **Interval** | Numerical, arbitrary zero | Temperature in °F or °C |
+| **Ratio** | Numerical, meaningful zero | Population, counts of things |
+:::
+
+Interval and ratio are both **numerical** (quantitative) data.
+
+## Nominal {.smaller}
+
+::: {.columns}
+::: {.column width="45%"}
+**Categorical, without order**
+
++ Has **distinct categories**
++ Categories are **non-numerical** and **not ranked**
++ e.g., agricultural crop types, land ownership
++ Another example: [Sheltowee Trace](https://www.sheltoweetrace.com/hike/)
+:::
+
+::: {.column width="55%"}
+![](img/cartography/nominal_federal_land_ca.png){fig-alt="Map of federal land in California colored by managing agency: Forest Service, National Park Service, BLM, Department of Defense, and other." style="height:520px;"}
+:::
+:::
+
+## Ordinal {.smaller}
+
+**Ordered, but not quantified**
+
++ **Ranked / ordered** (often "high", "medium", "low") but **non-numerical**
++ We can't apply a scale or do math with it
++ e.g., flood risk maps showing "high", "medium", and "low" risk
+
+![](img/cartography/ordinal_noaa_outlook.png){fig-alt="NOAA April to June 2015 temperature outlook for the US, with classes ranging from higher chance of cooler to higher chance of warmer than usual." style="height:400px;"}
+
+## Interval {.smaller}
+
+**Numerical, with an arbitrary zero**
+
++ **Ranked / ordered**, with a **numerical scale** of fixed units
++ **No fixed zero point**, so multiplication and ratios don't make sense
++ e.g., temperature: 0°F is an arbitrary zero
+
+![](img/cartography/interval_wind_chill.png){fig-alt="TV weather map of Midwest wind chill temperatures, with values ranging from -63 to 13 degrees Fahrenheit." style="height:400px;"}
+
+## Ratio {.smaller}
+
+::: {.columns}
+::: {.column width="50%"}
+**Numerical, with a meaningful zero**
+
++ **Ranked / ordered**, **numerical scale** of fixed units
++ Has a **fixed zero point**, so math works
++ Any dataset that **counts** individual things is ratio data
++ e.g., population
+:::
+
+::: {.column width="50%"}
+![](img/cartography/ratio_michigan_population.jpeg){fig-alt="Map of Michigan's 2000 population with proportional circles for urban areas and dots for rural population." style="height:460px;"}
+
+::: {.attribution style="font-size:0.4em"}
+Messina et al. (2006)
+:::
+:::
+:::
+
+## The Visual Variables {style="font-size:0.6em"}
+
+![](img/cartography/vv_definitions.png){fig-alt="Table defining the visual variables: size, shape, color hue, color value, color saturation, orientation, arrangement, texture, transparency, crispness, and resolution." style="background-color:white;"}
+
+## Which Variable for Which Data? {.smaller}
+
+::: {.columns}
+::: {.column width="40%"}
++ This chart helps you pick visual variables that fit your type of data
++ The **associative / selective** columns matter too (next slides)
++ G = good, M = marginal, P = poor
+:::
+
+::: {.column width="60%"}
+![](img/cartography/vv_roth_2015.png){fig-alt="Roth 2015 chart of visual variables with whether each is associative or selective, and how well it suits nominal, ordinal, and numerical data." style="height:470px;"}
+:::
+:::
+
+::: {.attribution style="font-size:0.4em"}
+Roth, R. E. (2015). Visual variables. _The International Encyclopedia of Geography_.
+:::
+
+## Effectiveness by Level of Measurement {.smaller}
+
+::: {.columns}
+::: {.column width="40%"}
++ **Nominal** → shape, hue, orientation, texture
++ **Ordinal** → size, value, saturation, transparency
++ **Numerical** → **size** is the clear winner
+:::
+
+::: {.column width="60%"}
+![](img/cartography/vv_effectiveness.png){fig-alt="Grid rating each visual variable as good, marginal, or poor for nominal, ordinal, and numerical data." style="height:470px;"}
+:::
+:::
+
+::: {.attribution style="font-size:0.4em"}
+Adapted from MacEachren (1994) and Slocum et al. (2009), via Axis Maps
+:::
+
+## Shape: Abstract ↔ Iconic
+
+::: {.columns}
+::: {.column width="45%"}
+::: {style="text-align:center"}
+**Abstract**
+
+![](img/cartography/shape_abstract.png){fig-alt="Cities shown as simple dots with labels." style="height:200px;"}
+:::
+:::
+
+::: {.column width="10%"}
+::: {style="text-align:center; padding-top:2em"}
+↔
+:::
+:::
+
+::: {.column width="45%"}
+::: {style="text-align:center"}
+**Iconic**
+
+![](img/cartography/shape_iconic.png){fig-alt="Ports shown with anchor icons." style="height:200px;"}
+:::
+:::
+:::
+
+## Hue, Value, Saturation {.smaller}
+
++ **Hue**: which color (red, blue, green)
++ **Value**: how light or dark
++ **Saturation**: how vivid or muted
++ Explore these in any color picker (QGIS, Illustrator, etc.)
+
+::: {.fragment style="margin-top:1em"}
+[ColorBrewer](https://colorbrewer2.org) will make all of your color choices much easier!
+:::
+
+## Associative vs Selective {.smaller}
+
+::: {.r-stack}
+::: {.fragment .fade-out data-fragment-index="1"}
+A **selective** variable makes spatial patterns easy to see.
+
++ Squint at a map and you can pick out the red areas, or the darker areas
++ You **can't** pick out a pattern of hexagons
+:::
+
+::: {.fragment .fade-in data-fragment-index="1"}
+An **associative** variable can be matched precisely to its legend entry.
+
++ See a hexagon on the map, find the hexagon in the legend
++ A particular shade of gray or a particular circle size is hard to match to the legend
++ So **size** and **value** are **not** associative
+:::
+:::
+
+::: {.attribution style="font-size:0.4em"}
+Try it yourself: [axismaps.com/guide/general/visual-variables](https://www.axismaps.com/guide/general/visual-variables/)
+:::
+
+## Associative vs Selective
+
+![](img/cartography/vv_associative_selective.png){fig-alt="Grid of symbols comparing color hue, shape, color value, and size, ordered and then shuffled, to show which variables are associative, selective, ordered, and quantitative." style="height:500px;" fig-align="center"}
+
+::: {.attribution style="font-size:0.4em"}
+Roth, R. E. (2015). Visual variables. _The International Encyclopedia of Geography_.
+:::
+
+## Spec Sheets
+
+In class, we will build a spec sheet for this map:
+
+[NACIS student map competition: Jai & Ryan](http://nacis.org/wp-content/uploads/2018/12/Jai_Ryan.jpg)
+
+::: notes
+A spec sheet lists each layer and element on the map with the visual variables (and the actual values) used to symbolize it: fonts and sizes, colors (hex), line weights, symbol sizes, etc.
+:::

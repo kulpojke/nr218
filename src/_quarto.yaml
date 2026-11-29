@@ -32,6 +32,7 @@ project:
     - w2_house_keeping.qmd
     - projections_etc.qmd
     - spatial_data_models.qmd
+    - basic_cartographic_princip.qmd
     - data_creation_editing_topology.qmd
     - vector_tutorial.qmd
     - dem_slides.qmd

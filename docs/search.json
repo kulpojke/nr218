@@ -4947,5 +4947,187 @@
     "title": "PROVISIONAL — NOAA gridded weather forecasts in QGIS",
     "section": "1.8 References",
     "text": "1.8 References\n\nOriginal notebook source: sequence, case studies, variables, and selections adapted here.\ndynamical.org dataset documentation.\nQGIS raster analysis tools: sampling, cell statistics, and zonal statistics."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#every-map-needs-a-few-things",
+    "href": "basic_cartographic_princip.html#every-map-needs-a-few-things",
+    "title": "",
+    "section": "Every Map Needs a Few Things",
+    "text": "Every Map Needs a Few Things\n\n\nAlmost always\n\nA title that says what, where, and when\nA legend for anything that isn’t obvious\nA scale bar\nData sources / credits\nYour name and the date\n\n\nUsually\n\nA north arrow, if north isn’t up, or your audience might not know\nProjection / CRS information\nA locator map (inset) if the area is unfamiliar\n\n\n\nEach of these should be there because the reader needs it, not because the software has a button for it."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#use-a-scale-bar",
+    "href": "basic_cartographic_princip.html#use-a-scale-bar",
+    "title": "",
+    "section": "Use a Scale Bar",
+    "text": "Use a Scale Bar\n\n\n\nA scale bar stays correct when the map is resized, zoomed, or printed at a different size\n\nA representative fraction (1:24,000) does not\n\nUse round numbers: 0, 1, 2, 5 km, not 0, 1.37, 2.74 km\nLabel the units\nKeep it small and out of the way\nPick units your audience understands\n\n\n\n\n\nAsk: on a web map, why is a representative fraction almost meaningless?"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#dont-make-the-title-huge",
+    "href": "basic_cartographic_princip.html#dont-make-the-title-huge",
+    "title": "",
+    "section": "Don’t Make the Title Huge",
+    "text": "Don’t Make the Title Huge\n\n\n\n\nMAP OF LAND COVER!!!\n\n\n\n\n\n\n❌ The title fights the map for attention\n\n\n\n\nLand Cover, San Luis Obispo County, 2021\n\n\n\n\n\n\n✅ The map gets the space\n\n\n\nThe data is the most important thing on the map, not the title\nDon’t write “Map of…”; we can tell it’s a map\nSay what, where, and when"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#visual-hierarchy",
+    "href": "basic_cartographic_princip.html#visual-hierarchy",
+    "title": "",
+    "section": "Visual Hierarchy",
+    "text": "Visual Hierarchy\nThe most important things should be the most visually prominent.\n\nThe data: the thing you’re trying to show\nTitle\nLegend\nBase layers / context: roads, boundaries, hillshade (subdued, often gray)\nScale bar, north arrow, credits: small and quiet\n\n\nIf someone squints at your map, what should they see first?"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#legends",
+    "href": "basic_cartographic_princip.html#legends",
+    "title": "",
+    "section": "Legends",
+    "text": "Legends\n\nDon’t title it “Legend”; it’s obviously a legend\n\nUse the space to say what’s being shown, with units: “Population density (people / km²)”\n\nUse human labels, not field names\n\nLC_CODE_2 ❌ “Oak Woodland” ✅\n\nRound class breaks: “0 – 50”, not “0.0013 – 49.8721”\nOnly include layers the reader needs to decode\n\nNobody needs a legend entry for the basemap"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#text-and-fonts",
+    "href": "basic_cartographic_princip.html#text-and-fonts",
+    "title": "",
+    "section": "Text and Fonts",
+    "text": "Text and Fonts\n\nUse one or two fonts\nEverything must be readable at the final size (projected, printed, on a phone)\nUse a halo or buffer to keep labels readable over busy backgrounds\nDon’t let labels overlap each other or important features\nCheck your spelling"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#color",
+    "href": "basic_cartographic_princip.html#color",
+    "title": "",
+    "section": "Color",
+    "text": "Color\n\nDon’t accept the software’s random default colors\nMatch the color scheme to the data (more on this shortly)\n\nCategories → different hues\nQuantities → light-to-dark\n\nAvoid rainbow ramps for quantitative data\n~8% of men have some form of color blindness; avoid relying on red vs. green\nColorBrewer solves most of these problems for you"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#layout",
+    "href": "basic_cartographic_princip.html#layout",
+    "title": "",
+    "section": "Layout",
+    "text": "Layout\n\nAlign things: legend, scale bar, and text blocks should line up with each other and the map frame\nLeave white space and margins; don’t cram elements into every corner\nBalance the page; don’t pile everything on one side\nGroup related things together (e.g., scale bar + north arrow + credits)\nFill the frame with your area of interest, not empty ocean"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#before-you-export",
+    "href": "basic_cartographic_princip.html#before-you-export",
+    "title": "",
+    "section": "Before You Export",
+    "text": "Before You Export\n\nCan someone who’s never seen this area understand the map without you there to explain it?\nIs the data the first thing you see?\nScale bar? Round numbers? Units?\nIs the title descriptive and reasonably sized?\nDoes the legend use real words?\nSources, name, date?\nIs everything spelled right?"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#visual-variables",
+    "href": "basic_cartographic_princip.html#visual-variables",
+    "title": "",
+    "section": "Visual Variables",
+    "text": "Visual Variables\n\n\n\n\nThe same data on France, symbolized a dozen different ways (Bertin 1967)\n\n\nThe following slides are adapted from Nick Lally’s GEO 305 notes."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#semiotics",
+    "href": "basic_cartographic_princip.html#semiotics",
+    "title": "",
+    "section": "Semiotics",
+    "text": "Semiotics\nThe study of signs, and how they come to stand for things\n\n\nBrodeur (2014)"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#two-uses-of-visual-variables",
+    "href": "basic_cartographic_princip.html#two-uses-of-visual-variables",
+    "title": "",
+    "section": "Two Uses of Visual Variables",
+    "text": "Two Uses of Visual Variables\nVisual variables and graphic primitives are used to:\n\nEncode information\nAct as elements of graphic design (e.g., visual hierarchy)"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#points-lines-and-polygons",
+    "href": "basic_cartographic_princip.html#points-lines-and-polygons",
+    "title": "",
+    "section": "Points, Lines, and Polygons",
+    "text": "Points, Lines, and Polygons\nThe basic building blocks of geographic information can each be styled with visual variables:"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#types-of-measurement",
+    "href": "basic_cartographic_princip.html#types-of-measurement",
+    "title": "",
+    "section": "Types of Measurement",
+    "text": "Types of Measurement\nRemember the levels of measurement? They decide which visual variables you should use.\n\n\n\n\n\n\n\n\n\nLevel\nDescription\nExample\n\n\n\n\nNominal\nCategories without order\nCrop type, land owner\n\n\nOrdinal\nOrdered, but not quantified\nFlood risk: low / medium / high\n\n\nInterval\nNumerical, arbitrary zero\nTemperature in °F or °C\n\n\nRatio\nNumerical, meaningful zero\nPopulation, counts of things\n\n\n\n\nInterval and ratio are both numerical (quantitative) data."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#nominal",
+    "href": "basic_cartographic_princip.html#nominal",
+    "title": "",
+    "section": "Nominal",
+    "text": "Nominal\n\n\nCategorical, without order\n\nHas distinct categories\nCategories are non-numerical and not ranked\ne.g., agricultural crop types, land ownership\nAnother example: Sheltowee Trace"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#ordinal",
+    "href": "basic_cartographic_princip.html#ordinal",
+    "title": "",
+    "section": "Ordinal",
+    "text": "Ordinal\nOrdered, but not quantified\n\nRanked / ordered (often “high”, “medium”, “low”) but non-numerical\nWe can’t apply a scale or do math with it\ne.g., flood risk maps showing “high”, “medium”, and “low” risk"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#interval",
+    "href": "basic_cartographic_princip.html#interval",
+    "title": "",
+    "section": "Interval",
+    "text": "Interval\nNumerical, with an arbitrary zero\n\nRanked / ordered, with a numerical scale of fixed units\nNo fixed zero point, so multiplication and ratios don’t make sense\ne.g., temperature: 0°F is an arbitrary zero"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#ratio",
+    "href": "basic_cartographic_princip.html#ratio",
+    "title": "",
+    "section": "Ratio",
+    "text": "Ratio\n\n\nNumerical, with a meaningful zero\n\nRanked / ordered, numerical scale of fixed units\nHas a fixed zero point, so math works\nAny dataset that counts individual things is ratio data\ne.g., population\n\n\n\n\nMessina et al. (2006)"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#the-visual-variables",
+    "href": "basic_cartographic_princip.html#the-visual-variables",
+    "title": "",
+    "section": "The Visual Variables",
+    "text": "The Visual Variables"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#which-variable-for-which-data",
+    "href": "basic_cartographic_princip.html#which-variable-for-which-data",
+    "title": "",
+    "section": "Which Variable for Which Data?",
+    "text": "Which Variable for Which Data?\n\n\n\nThis chart helps you pick visual variables that fit your type of data\nThe associative / selective columns matter too (next slides)\nG = good, M = marginal, P = poor\n\n\n\n\n\nRoth, R. E. (2015). Visual variables. The International Encyclopedia of Geography."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#effectiveness-by-level-of-measurement",
+    "href": "basic_cartographic_princip.html#effectiveness-by-level-of-measurement",
+    "title": "",
+    "section": "Effectiveness by Level of Measurement",
+    "text": "Effectiveness by Level of Measurement\n\n\n\nNominal → shape, hue, orientation, texture\nOrdinal → size, value, saturation, transparency\nNumerical → size is the clear winner\n\n\n\n\n\nAdapted from MacEachren (1994) and Slocum et al. (2009), via Axis Maps"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#shape-abstract-iconic",
+    "href": "basic_cartographic_princip.html#shape-abstract-iconic",
+    "title": "",
+    "section": "Shape: Abstract ↔︎ Iconic",
+    "text": "Shape: Abstract ↔︎ Iconic\n\n\n\nAbstract\n\n\n\n\n↔︎\n\n\n\nIconic"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#hue-value-saturation",
+    "href": "basic_cartographic_princip.html#hue-value-saturation",
+    "title": "",
+    "section": "Hue, Value, Saturation",
+    "text": "Hue, Value, Saturation\n\nHue: which color (red, blue, green)\nValue: how light or dark\nSaturation: how vivid or muted\nExplore these in any color picker (QGIS, Illustrator, etc.)\n\n\nColorBrewer will make all of your color choices much easier!"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#associative-vs-selective",
+    "href": "basic_cartographic_princip.html#associative-vs-selective",
+    "title": "",
+    "section": "Associative vs Selective",
+    "text": "Associative vs Selective\n\n\nA selective variable makes spatial patterns easy to see.\n\nSquint at a map and you can pick out the red areas, or the darker areas\nYou can’t pick out a pattern of hexagons\n\n\n\nAn associative variable can be matched precisely to its legend entry.\n\nSee a hexagon on the map, find the hexagon in the legend\nA particular shade of gray or a particular circle size is hard to match to the legend\nSo size and value are not associative\n\n\n\n\nTry it yourself: axismaps.com/guide/general/visual-variables"
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#associative-vs-selective-1",
+    "href": "basic_cartographic_princip.html#associative-vs-selective-1",
+    "title": "",
+    "section": "Associative vs Selective",
+    "text": "Associative vs Selective\n\n\n\n\n\n\nRoth, R. E. (2015). Visual variables. The International Encyclopedia of Geography."
+  },
+  {
+    "objectID": "basic_cartographic_princip.html#spec-sheets",
+    "href": "basic_cartographic_princip.html#spec-sheets",
+    "title": "",
+    "section": "Spec Sheets",
+    "text": "Spec Sheets\nIn class, we will build a spec sheet for this map:\nNACIS student map competition: Jai & Ryan\n\nA spec sheet lists each layer and element on the map with the visual variables (and the actual values) used to symbolize it: fonts and sizes, colors (hex), line weights, symbol sizes, etc."
   }
 ]
